@@ -122,6 +122,35 @@ footer a{color:white}
   .cf-guide-card ul {
     padding-left: 20px;
   }
+<section class="categories" id="categorias">
+  <button class="active" data-cat="Todas">✨ Todo</button>
+  <button data-cat="Tecnología">💻 Tecnología</button>
+  <button data-cat="Hogar">🏠 Hogar</button>
+  <button data-cat="Electrodomésticos">🧹 Electrodomésticos</button>
+  <button data-cat="Deporte">🏋️ Deporte</button>
+  <button data-cat="Belleza">🌸 Belleza</button>
+</section>
+
+<section id="ofertas">
+  <div class="section-title"><h2>🔥 Ofertas destacadas</h2></div>
+  <p class="note">Productos y precios ficticios de demostración. No son ofertas reales.</p>
+  <div class="grid" id="products"></div>
+  <p id="empty" hidden>No hay resultados para tu búsqueda.</p>
+</section>
+
+<section class="telegram" id="telegram">
+  <div><h2>¡Únete a nuestro canal de <strong>Telegram!</strong></h2>
+  <p>Recibe las mejores ofertas al instante.</p></div>
+  <a href="#" onclick="alert('El canal estará disponible próximamente.');return false">➤ Próximamente</a>
+</section>
+</main>
+
+<footer>
+  <p><strong>ϟ CholloFlash</strong> · Ahorra más. Compra mejor.</p>
+  <p><a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · <a href="cookies.html">Cookies</a></p>
+  <p>© 2026 CholloFlash. Todos los derechos reservados.</p>
+  <p>Como participante en el Programa de Afiliados de Amazon, podremos obtener ingresos por compras que cumplan los requisitos aplicables.</p>
+</footer>
 </style>
 
 <section class="cf-guides" id="guias-compra">
@@ -217,37 +246,7 @@ footer a{color:white}
   </div>
   <div class="hero-art">ϟ</div>
 </section>
-
-<section class="categories" id="categorias">
-  <button class="active" data-cat="Todas">✨ Todo</button>
-  <button data-cat="Tecnología">💻 Tecnología</button>
-  <button data-cat="Hogar">🏠 Hogar</button>
-  <button data-cat="Electrodomésticos">🧹 Electrodomésticos</button>
-  <button data-cat="Deporte">🏋️ Deporte</button>
-  <button data-cat="Belleza">🌸 Belleza</button>
-</section>
-
-<section id="ofertas">
-  <div class="section-title"><h2>🔥 Ofertas destacadas</h2></div>
-  <p class="note">Productos y precios ficticios de demostración. No son ofertas reales.</p>
-  <div class="grid" id="products"></div>
-  <p id="empty" hidden>No hay resultados para tu búsqueda.</p>
-</section>
-
-<section class="telegram" id="telegram">
-  <div><h2>¡Únete a nuestro canal de <strong>Telegram!</strong></h2>
-  <p>Recibe las mejores ofertas al instante.</p></div>
-  <a href="#" onclick="alert('El canal estará disponible próximamente.');return false">➤ Próximamente</a>
-</section>
-</main>
-
-<footer>
-  <p><strong>ϟ CholloFlash</strong> · Ahorra más. Compra mejor.</p>
-  <p><a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · <a href="cookies.html">Cookies</a></p>
-  <p>© 2026 CholloFlash. Todos los derechos reservados.</p>
-  <p>Como participante en el Programa de Afiliados de Amazon, podremos obtener ingresos por compras que cumplan los requisitos aplicables.</p>
-</footer>
-
+    
 <script>
 const products=[
 {name:"Auriculares Bluetooth",desc:"Sonido de calidad y gran comodidad.",cat:"Tecnología",emoji:"🎧",old:"79,99 €",price:"51,99 €",off:35},
