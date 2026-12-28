@@ -4,124 +4,382 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>CholloFlash | ¡Ofertas que vuelan!</title>
-<meta name="description" content="Descubre grandes descuentos y ofertas en CholloFlash.">
+
+<meta name="description" content="Descubre ofertas verificadas de Amazon España, consejos de compra y oportunidades para ahorrar.">
+
+<meta name="theme-color" content="#061326">
+
 <style>
-:root{--bg:#061326;--panel:#142744;--yellow:#ffc400;--blue:#08a9f4}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}
-header{padding:18px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #263d5e}
-.logo{font-size:29px;font-weight:900;color:white;text-decoration:none}
-.logo span{color:var(--yellow)}
-.bolt{color:var(--yellow);font-size:35px;margin-right:8px}
-nav a{color:white;text-decoration:none;margin-left:24px}
-nav a:hover{color:var(--yellow)}
-main{max-width:1150px;margin:auto;padding:35px 22px}
-.hero{display:flex;align-items:center;justify-content:space-between;gap:25px;min-height:290px}
-h1{font-size:clamp(42px,6vw,68px);line-height:1;margin:0 0 18px}
-h1 em{color:var(--yellow);font-style:normal}
-.hero p{font-size:19px;color:#cbd6e5;line-height:1.5}
-.hero-art{font-size:150px;color:var(--yellow);text-shadow:0 0 35px #ff8a00;transform:rotate(8deg)}
-.search{display:flex;background:white;border-radius:30px;overflow:hidden;max-width:620px}
-.search input{flex:1;min-width:0;padding:17px;border:0;font-size:16px;outline:0}
-button{cursor:pointer}
-.search button{background:var(--yellow);border:0;padding:0 28px;font-weight:bold;font-size:16px}
-.categories{display:flex;flex-wrap:wrap;gap:10px;margin:25px 0 38px}
-.categories button{background:var(--panel);border:1px solid #304767;color:white;border-radius:13px;padding:13px 18px;font-size:14px}
-.categories button.active,.categories button:hover{border-color:var(--yellow);color:var(--yellow)}
-.section-title{display:flex;justify-content:space-between;align-items:center;gap:15px}
-h2{font-size:29px}
-.note{font-size:12px;color:#aab8cd;margin-top:-8px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.card{background:#fff;color:#10203a;border-radius:16px;padding:12px;display:flex;flex-direction:column}
-.picture{height:150px;background:#edf1f6;border-radius:10px;display:grid;place-items:center;font-size:68px;position:relative}
-.discount{position:absolute;right:8px;top:8px;background:#159b3a;color:white;padding:6px 9px;border-radius:20px;font-weight:bold;font-size:13px}
-.card h3{font-size:16px;margin:13px 3px 6px}
-.card p{color:#596579;font-size:13px;line-height:1.4;margin:0 3px 12px}
-.price{font-size:22px;font-weight:bold;margin:0 3px 12px}
-.old{font-size:13px;color:#697386;text-decoration:line-through;margin-right:8px;font-weight:normal}
-.deal{background:var(--yellow);color:#071326;text-align:center;padding:12px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:auto}
-.telegram{margin-top:32px;padding:23px;background:#102b49;border:1px solid #31628c;border-radius:17px;display:flex;align-items:center;justify-content:space-between;gap:15px}
-.telegram h2{margin:0 0 5px;font-size:23px}
-.telegram p{margin:0;color:#cbd6e5}
-.telegram strong{color:var(--blue)}
-.telegram a{background:var(--blue);color:white;text-decoration:none;padding:13px 20px;border-radius:30px;font-weight:bold;white-space:nowrap}
-footer{border-top:1px solid #263d5e;text-align:center;padding:25px;color:#aab8cd;font-size:13px}
-footer a{color:white}
-@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}nav a{margin-left:10px;font-size:13px}.hero-art{font-size:100px}}
-@media(max-width:550px){header{padding:15px;flex-wrap:wrap}nav{width:100%;margin-top:15px}nav a{margin:0 12px 0 0}.hero{min-height:260px}.hero-art{display:none}.hero p{font-size:16px}.grid{gap:9px}.card{padding:8px}.picture{height:115px;font-size:52px}.card h3{font-size:14px}.price{font-size:18px}.section-title{display:block}.telegram{flex-wrap:wrap}.telegram a{margin-left:0}}
+:root {
+  --bg: #061326;
+  --panel: #142744;
+  --yellow: #ffc400;
+  --blue: #08a9f4;
+  --muted: #cbd6e5;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #263d5e;
+}
+
+.logo {
+  font-size: 29px;
+  font-weight: 900;
+  color: white;
+  text-decoration: none;
+}
+
+.logo span { color: var(--yellow); }
+
+.bolt {
+  color: var(--yellow);
+  font-size: 35px;
+  margin-right: 8px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+}
+
+nav a:hover { color: var(--yellow); }
+
+main {
+  max-width: 1150px;
+  margin: auto;
+  padding: 35px 22px;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  min-height: 290px;
+}
+
+h1 {
+  font-size: clamp(42px, 6vw, 68px);
+  line-height: 1;
+  margin: 0 0 18px;
+}
+
+h1 em {
+  color: var(--yellow);
+  font-style: normal;
+}
+
+.hero p {
+  font-size: 19px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.hero-art {
+  font-size: 150px;
+  color: var(--yellow);
+  text-shadow: 0 0 35px #ff8a00;
+  transform: rotate(8deg);
+}
+
+.search {
+  display: flex;
+  background: white;
+  border-radius: 30px;
+  overflow: hidden;
+  max-width: 620px;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  padding: 17px;
+  border: 0;
+  font-size: 16px;
+  outline: 0;
+}
+
+button { cursor: pointer; }
+
+.search button {
+  background: var(--yellow);
+  border: 0;
+  padding: 0 28px;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 25px 0 38px;
+}
+
+.categories button {
+  background: var(--panel);
+  border: 1px solid #304767;
+  color: white;
+  border-radius: 13px;
+  padding: 13px 18px;
+  font-size: 14px;
+}
+
+.categories button.active,
+.categories button:hover {
+  border-color: var(--yellow);
+  color: var(--yellow);
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+h2 { font-size: 29px; }
+
+.note {
+  font-size: 13px;
+  color: #aab8cd;
+  line-height: 1.5;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.card {
+  background: #10233c;
+  border: 1px solid #263d59;
+  border-radius: 16px;
+  padding: 22px;
+}
+
+.card h3 {
+  color: var(--yellow);
+  margin-top: 0;
+}
+
+.card p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.pending {
+  display: inline-block;
+  background: #293d57;
+  color: #f5d77b;
+  padding: 7px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.telegram {
+  margin-top: 45px;
+  padding: 23px;
+  background: #102b49;
+  border: 1px solid #31628c;
+  border-radius: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.telegram h2 {
+  margin: 0 0 5px;
+  font-size: 23px;
+}
+
+.telegram p { color: var(--muted); }
+
+.telegram strong { color: var(--blue); }
+
+.telegram a {
+  background: var(--blue);
+  color: white;
+  text-decoration: none;
+  padding: 13px 20px;
+  border-radius: 30px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.cf-guides {
+  margin: 55px auto;
+  padding: 25px 0;
+}
+
+.cf-guides h2 {
+  color: var(--yellow);
+  font-size: 30px;
+}
+
+.cf-guides-intro {
+  color: #b9c7d9;
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+.cf-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.cf-guide-card {
+  background: #10233c;
+  border: 1px solid #263d59;
+  border-radius: 16px;
+  padding: 22px;
+}
+
+.cf-guide-card h3 {
+  color: var(--yellow);
+  line-height: 1.4;
+}
+
+.cf-guide-card p,
+.cf-guide-card li {
+  color: #d3deeb;
+  line-height: 1.6;
+}
+
+.cf-guide-card summary {
+  color: var(--yellow);
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+.cf-guide-card ul { padding-left: 20px; }
+
+.legal-note {
+  color: #aab8cd;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 25px;
+}
+
+footer {
+  border-top: 1px solid #263d5e;
+  text-align: center;
+  padding: 30px 18px;
+  color: #aab8cd;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+footer a {
+  color: white;
+  text-decoration: none;
+  margin: 0 6px;
+}
+
+footer a:hover { color: var(--yellow); }
+
+@media(max-width:850px) {
+  nav a { margin-left: 10px; font-size: 13px; }
+  .hero-art { font-size: 100px; }
+}
+
+@media(max-width:550px) {
+  header {
+    padding: 15px;
+    flex-wrap: wrap;
+  }
+
+  nav {
+    width: 100%;
+    margin-top: 15px;
+  }
+
+  nav a { margin: 0 12px 0 0; }
+
+  .hero { min-height: 260px; }
+
+  .hero-art { display: none; }
+
+  .hero p { font-size: 16px; }
+
+  .grid { grid-template-columns: 1fr; }
+
+  .section-title { display: block; }
+
+  .telegram { flex-wrap: wrap; }
+
+  .telegram a { margin-left: 0; }
+}
 </style>
 </head>
+
 <body>
+
 <header>
-  <a class="logo" href="#"><span class="bolt">ϟ</span>Chollo<span>Flash</span></a>
+  <a class="logo" href="#">
+    <span class="bolt">ϟ</span>Chollo<span>Flash</span>
+  </a>
+
   <nav>
     <a href="#">Inicio</a>
     <a href="#ofertas">Ofertas</a>
     <a href="#categorias">Categorías</a>
+    <a href="#guias">Guías</a>
     <a href="#telegram">Telegram</a>
   </nav>
 </header>
 
 <main>
-  <style>
-  .cf-guides {
-    max-width: 1200px;
-    margin: 55px auto;
-    padding: 25px 20px;
-    color: #fff;
-  }
 
-  .cf-guides h2 {
-    color: #ffc400;
-    font-size: 30px;
-    margin-bottom: 10px;
-  }
+<!-- PORTADA -->
 
-  .cf-guides-intro {
-    color: #b9c7d9;
-    margin-bottom: 25px;
-    line-height: 1.6;
-  }
+<section class="hero">
+  <div>
+    <h1>¡Los mejores<br><em>chollos</em> vuelan!</h1>
 
-  .cf-guide-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 20px;
-  }
+    <p>
+      Descubre oportunidades de Amazon España,
+      compara y ahorra en tus compras.
+    </p>
 
-  .cf-guide-card {
-    background: #10233c;
-    border: 1px solid #263d59;
-    border-radius: 16px;
-    padding: 22px;
-  }
+    <form class="search" id="searchForm">
+      <input
+        id="search"
+        placeholder="Buscar productos y ofertas..."
+        aria-label="Buscar productos"
+      >
+      <button type="submit">Buscar</button>
+    </form>
+  </div>
 
-  .cf-guide-card h3 {
-    color: #ffc400;
-    margin-top: 0;
-    line-height: 1.4;
-  }
+  <div class="hero-art">ϟ</div>
+</section>
 
-  .cf-guide-card p,
-  .cf-guide-card li {
-    color: #d3deeb;
-    line-height: 1.6;
-  }
+<!-- CATEGORÍAS -->
 
-  .cf-guide-card details {
-    margin-top: 15px;
-  }
-
-  .cf-guide-card summary {
-    color: #ffc400;
-    cursor: pointer;
-    font-weight: bold;
-  }
-
-  .cf-guide-card ul {
-    padding-left: 20px;
-  }
 <section class="categories" id="categorias">
   <button class="active" data-cat="Todas">✨ Todo</button>
   <button data-cat="Tecnología">💻 Tecnología</button>
@@ -131,30 +389,48 @@ footer a{color:white}
   <button data-cat="Belleza">🌸 Belleza</button>
 </section>
 
+<!-- OFERTAS -->
+
 <section id="ofertas">
-  <div class="section-title"><h2>🔥 Ofertas destacadas</h2></div>
-  <p class="note">Productos y precios ficticios de demostración. No son ofertas reales.</p>
-  <div class="grid" id="products"></div>
-  <p id="empty" hidden>No hay resultados para tu búsqueda.</p>
+  <div class="section-title">
+    <h2>🔥 Ofertas destacadas</h2>
+  </div>
+
+  <p class="note">
+    Estamos preparando nuestras primeras ofertas verificadas
+    de Amazon España. Próximamente encontrarás aquí productos,
+    precios comprobados y enlaces de compra.
+  </p>
+
+  <div class="grid" id="products">
+
+    <article class="card">
+      <span class="pending">PRÓXIMAMENTE</span>
+      <h3>⚡ Oferta destacada 1</h3>
+      <p>
+        Aquí aparecerá un producto seleccionado con su fotografía,
+        precio real y descuento comprobado.
+      </p>
+    </article>
+
+    <article class="card">
+      <span class="pending">PRÓXIMAMENTE</span>
+      <h3>⚡ Oferta destacada 2</h3>
+      <p>
+        Aquí aparecerá otra oportunidad de Amazon España
+        con su enlace de compra correspondiente.
+      </p>
+    </article>
+
+  </div>
 </section>
 
-<section class="telegram" id="telegram">
-  <div><h2>¡Únete a nuestro canal de <strong>Telegram!</strong></h2>
-  <p>Recibe las mejores ofertas al instante.</p></div>
-  <a href="#" onclick="alert('El canal estará disponible próximamente.');return false">➤ Próximamente</a>
-</section>
-</main>
+<!-- GUÍAS -->
 
-<footer>
-  <p><strong>ϟ CholloFlash</strong> · Ahorra más. Compra mejor.</p>
-  <p><a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · <a href="cookies.html">Cookies</a></p>
-  <p>© 2026 CholloFlash. Todos los derechos reservados.</p>
-  <p>Como participante en el Programa de Afiliados de Amazon, podremos obtener ingresos por compras que cumplan los requisitos aplicables.</p>
-</footer>
-</style>
+<section class="cf-guides" id="guias">
 
-<section class="cf-guides" id="guias-compra">
   <h2>⚡ Guías de compra</h2>
+
   <p class="cf-guides-intro">
     Consejos prácticos para comparar productos, reconocer buenos
     descuentos y comprar con cabeza. ¡Ahorrar también es saber elegir!
@@ -163,21 +439,24 @@ footer a{color:white}
   <div class="cf-guide-grid">
 
     <article class="cf-guide-card">
-      <h3>1. Cómo reconocer un descuento realmente bueno</h3>
+      <h3>Cómo reconocer un descuento realmente bueno</h3>
+
       <p>
         Que un producto tenga una etiqueta de rebaja no significa
-        necesariamente que sea una oportunidad. Aprende a comparar
-        antes de comprar.
+        necesariamente que sea una oportunidad.
       </p>
+
       <details>
         <summary>Leer la guía completa</summary>
+
         <ul>
           <li>Compara el precio en varias tiendas.</li>
           <li>Comprueba el historial de precios cuando tengas acceso a una fuente fiable.</li>
           <li>Revisa si el descuento se calcula sobre un precio anterior real.</li>
           <li>Comprueba los gastos de envío y las condiciones de devolución.</li>
-          <li>No compres por impulso: valora si realmente necesitas el producto.</li>
+          <li>No compres por impulso.</li>
         </ul>
+
         <p>
           <strong>Consejo CholloFlash:</strong>
           un buen descuento es aquel que reduce de verdad el precio
@@ -187,21 +466,25 @@ footer a{color:white}
     </article>
 
     <article class="cf-guide-card">
-      <h3>2. Cómo elegir unos buenos auriculares</h3>
+      <h3>Cómo elegir unos buenos auriculares</h3>
+
       <p>
-        No todos los auriculares sirven para lo mismo. Antes de elegir,
-        piensa dónde y cómo vas a utilizarlos.
+        No todos los auriculares sirven para lo mismo.
+        Antes de elegir, piensa dónde y cómo vas a utilizarlos.
       </p>
+
       <details>
         <summary>Leer la guía completa</summary>
+
         <ul>
           <li>Define si los quieres para música, llamadas, deporte o trabajo.</li>
           <li>Comprueba la autonomía y el tiempo de carga.</li>
           <li>Valora la cancelación de ruido si la necesitas.</li>
           <li>Busca comodidad y un ajuste adecuado.</li>
-          <li>Comprueba la compatibilidad con tu móvil u ordenador.</li>
-          <li>Lee opiniones variadas y presta atención a los defectos repetidos.</li>
+          <li>Comprueba la compatibilidad con tus dispositivos.</li>
+          <li>Lee opiniones variadas.</li>
         </ul>
+
         <p>
           <strong>Consejo CholloFlash:</strong>
           no pagues más por funciones que nunca vas a utilizar.
@@ -210,75 +493,87 @@ footer a{color:white}
     </article>
 
     <article class="cf-guide-card">
-      <h3>3. Qué tener en cuenta al comprar una freidora de aire</h3>
+      <h3>Qué tener en cuenta al comprar una freidora de aire</h3>
+
       <p>
-        La capacidad, la potencia y la facilidad de limpieza son
-        aspectos fundamentales para elegir una freidora de aire.
+        La capacidad, la potencia y la facilidad de limpieza
+        son aspectos fundamentales.
       </p>
+
       <details>
         <summary>Leer la guía completa</summary>
+
         <ul>
           <li>Elige la capacidad según el número de personas.</li>
-          <li>Comprueba las dimensiones para saber si cabe en tu cocina.</li>
+          <li>Comprueba las dimensiones.</li>
           <li>Valora la potencia y los programas disponibles.</li>
-          <li>Comprueba si la cesta y sus accesorios son aptos para lavavajillas.</li>
-          <li>Revisa la garantía y la disponibilidad de recambios.</li>
-          <li>Compara el consumo y las opiniones de compradores.</li>
+          <li>Comprueba si la cesta es apta para lavavajillas.</li>
+          <li>Revisa la garantía y los recambios.</li>
+          <li>Compara las opiniones de compradores.</li>
         </ul>
+
         <p>
           <strong>Consejo CholloFlash:</strong>
           una freidora más grande no siempre es mejor.
-          Elige una que se adapte a tus necesidades.
         </p>
       </details>
     </article>
 
   </div>
 </section>
-<section class="hero">
+
+<!-- TELEGRAM -->
+
+<section class="telegram" id="telegram">
+
   <div>
-    <h1>¡Los mejores<br><em>chollos</em> vuelan!</h1>
-    <p>Descubre ofertas increíbles de Amazon España<br>y ahorra en tus compras.</p>
-    <form class="search" id="searchForm">
-      <input id="search" placeholder="Buscar productos y ofertas..." aria-label="Buscar productos">
-      <button>Buscar</button>
-    </form>
+    <h2>¡Únete a nuestro canal de <strong>Telegram!</strong></h2>
+    <p>Recibe las mejores oportunidades directamente en tu móvil.</p>
   </div>
-  <div class="hero-art">ϟ</div>
+
+  <a
+    href="https://t.me/chollo_flash"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    ➤ Unirme al canal
+  </a>
+
 </section>
-    
-<script>
-const products=[
-{name:"Auriculares Bluetooth",desc:"Sonido de calidad y gran comodidad.",cat:"Tecnología",emoji:"🎧",old:"79,99 €",price:"51,99 €",off:35},
-{name:"Smartwatch deportivo",desc:"Controla tu actividad diaria.",cat:"Deporte",emoji:"⌚",old:"99,99 €",price:"59,99 €",off:40},
-{name:"Aspiradora sin cable",desc:"Potencia y libertad de movimiento.",cat:"Electrodomésticos",emoji:"🧹",old:"199,99 €",price:"109,99 €",off:45},
-{name:"Cafetera espresso",desc:"Café perfecto para casa.",cat:"Hogar",emoji:"☕",old:"79,99 €",price:"49,99 €",off:37},
-{name:"Altavoz portátil",desc:"Tu música donde quieras.",cat:"Tecnología",emoji:"🔊",old:"59,99 €",price:"39,99 €",off:33},
-{name:"Set de cuidado facial",desc:"Cuida tu piel cada día.",cat:"Belleza",emoji:"🧴",old:"44,99 €",price:"29,99 €",off:33},
-{name:"Mancuernas ajustables",desc:"Entrena cómodamente en casa.",cat:"Deporte",emoji:"🏋️",old:"89,99 €",price:"59,99 €",off:33},
-{name:"Lámpara LED",desc:"Iluminación para tu espacio.",cat:"Hogar",emoji:"💡",old:"39,99 €",price:"24,99 €",off:38}
-];
-let category="Todas";
-function render(){
- const q=document.getElementById("search").value.toLowerCase();
- const found=products.filter(p=>(category==="Todas"||p.cat===category)&&(p.name+" "+p.desc).toLowerCase().includes(q));
- document.getElementById("products").innerHTML=found.map(p=>`
- <article class="card">
- <div class="picture"><span>${p.emoji}</span><b class="discount">-${p.off}%</b></div>
- <h3>${p.name}</h3><p>${p.desc}</p>
- <div class="price"><span class="old">${p.old}</span>${p.price}</div>
- <a class="deal" href="#" onclick="alert('Oferta de demostración: todavía no hay enlaces reales de compra.');return false">🛒 Ver oferta</a>
- </article>`).join("");
- document.getElementById("empty").hidden=found.length!==0;
-}
-document.querySelectorAll("[data-cat]").forEach(b=>b.addEventListener("click",()=>{
- category=b.dataset.cat;
- document.querySelectorAll("[data-cat]").forEach(x=>x.classList.toggle("active",x===b));
- render();
-}));
-document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();render()});
-document.getElementById("search").addEventListener("input",render);
-render();
-</script>
+
+<p class="legal-note">
+  Los precios y la disponibilidad de los productos pueden cambiar.
+  Comprueba siempre las condiciones y el precio final en Amazon.
+</p>
+
+</main>
+
+<!-- PIE DE PÁGINA -->
+
+<footer>
+
+  <p>
+    <strong>ϟ CholloFlash</strong>
+    · Ahorra más. Compra mejor.
+  </p>
+
+  <p>
+    <a href="aviso-legal.html">Aviso legal</a> ·
+    <a href="privacidad.html">Privacidad</a> ·
+    <a href="cookies.html">Cookies</a> ·
+    <a href="afiliacion.html">Afiliación</a>
+  </p>
+
+  <p>
+    © 2026 CholloFlash. Todos los derechos reservados.
+  </p>
+
+  <p>
+    Los enlaces comerciales y las posibles comisiones
+    se identificarán de forma transparente cuando corresponda.
+  </p>
+
+</footer>
+
 </body>
 </html>
