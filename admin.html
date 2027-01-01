@@ -132,7 +132,7 @@
     };
     let parsed;
     try { parsed = new URL(payload.url); } catch { return show(result, "El enlace no tiene un formato válido.", false); }
-    if (parsed.protocol !== "https:" || !["amazon.es", "www.amazon.es", "amzn.to"].includes(parsed.hostname)) {
+    if (parsed.protocol !== "https:" || !["amazon.es", "www.amazon.es", "amzn.to", "link.amazon"].includes(parsed.hostname)) {
       return show(result, "Usa un enlace HTTPS de amazon.es, www.amazon.es o amzn.to.", false);
     }
     if (!/^[A-Za-z0-9_-]{3,64}$/.test(payload.id)) return show(result, "El identificador debe tener entre 3 y 64 caracteres: letras, números, guion o guion bajo.", false);
