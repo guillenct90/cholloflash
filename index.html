@@ -406,71 +406,15 @@ footer a:hover { color: var(--yellow); }
   <div class="section-title">
     <h2>🔥 Ofertas destacadas</h2>
   </div>
-
   <p class="note">
-    Estamos preparando nuestra selección de productos de Amazon España.
-    Aquí encontrarás información útil y enlaces para comprobar el precio
+    Consulta nuestra selección de productos y comprueba siempre el precio
     y la disponibilidad directamente en Amazon.
   </p>
-
-
-<div class="card">
-  <div class="picture">
-    🎧
-  </div>
-
-  <h3>Auriculares inalámbricos Bluetooth 5.4 HiFi</h3>
-
-  <p>
-    Sonido estéreo, conexión Bluetooth 5.4
-    y autonomía anunciada de hasta 60 horas.
-  </p>
-
-  <div class="price-check">Comprobar el precio en Amazon</div>
-
-  <a
-    class="deal"
-    href="https://link.amazon/B05UpzpvH"
-    target="_blank"
-    rel="sponsored nofollow noopener"
-  >
-    🛒 VER OFERTA EN AMAZON
-  </a>
-</div>
-
-<div class="card">
-  <div class="picture">⚡</div>
-  <h3>Próxima oferta destacada</h3>
-  <p>Estamos seleccionando otra oportunidad de Amazon España.</p>
-  <span class="pending">PRÓXIMAMENTE</span>
-</div>
-
-
-<div class="card">
-  <div class="picture">
-    🍟
-  </div>
-
-  <h3>Moulinex Easy Fry XL Surface</h3>
-
-  <p>
-    Freidora de aire de 2200 W con doble resistencia.
-    Cocina tus recetas favoritas de forma cómoda.
-  </p>
-
-  <div class="price-check">Comprobar el precio en Amazon</div>
-
-  <a
-    class="deal"
-    href="https://link.amazon/A09l0EXV0"
-    target="_blank"
-    rel="sponsored nofollow noopener"
-  >
-    🛒 VER OFERTA EN AMAZON
-  </a>
-</div>
- 
-
+  <div class="grid" id="ofertas-grid" aria-live="polite">
+    <article class="card">
+      <h3>Estamos preparando nuevas ofertas ⚡</h3>
+      <p>En breve encontrarás aquí nuestra selección de productos.</p>
+    </article>
   </div>
 </section>
 
@@ -618,11 +562,82 @@ footer a:hover { color: var(--yellow); }
   </p>
 
   <p>
-    Los enlaces comerciales y las posibles comisiones
-    se identificarán de forma transparente cuando corresponda.
+    Como asociado de Amazon, obtengo ingresos por las compras adscritas
+    que cumplen los requisitos aplicables.
   </p>
 
 </footer>
+
+
+<script>
+(() => {
+  const API_URL = "https://cholloflash-telegram.alberto-guillenserrano.workers.dev/ofertas";
+  const grid = document.getElementById("ofertas-grid");
+  if (!grid) return;
+
+  function makeCard(offer) {
+    const card = document.createElement("article");
+    card.className = "card";
+
+    const category = document.createElement("span");
+    category.className = "pending";
+    category.textContent = offer.category || "General";
+
+    const title = document.createElement("h3");
+    title.textContent = offer.title || "Producto";
+
+    const description = document.createElement("p");
+    description.textContent = offer.description || "Consulta los detalles del producto en Amazon.";
+
+    const price = document.createElement("div");
+    price.className = "price-check";
+    price.textContent = "Comprobar el precio en Amazon";
+
+    const link = document.createElement("a");
+    link.className = "deal";
+    link.href = offer.url;
+    link.target = "_blank";
+    link.rel = "sponsored nofollow noopener";
+    link.textContent = "🛒 VER EN AMAZON";
+
+    card.append(category, title, description, price, link);
+    return card;
+  }
+
+  fetch(API_URL, { method: "GET" })
+    .then(response => {
+      if (!response.ok) throw new Error("No se pudo cargar el catálogo");
+      return response.json();
+    })
+    .then(data => {
+      const offers = Array.isArray(data.offers) ? data.offers : [];
+      grid.replaceChildren();
+      if (offers.length === 0) {
+        const empty = document.createElement("article");
+        empty.className = "card";
+        const heading = document.createElement("h3");
+        heading.textContent = "Estamos preparando nuevas ofertas ⚡";
+        const paragraph = document.createElement("p");
+        paragraph.textContent = "Vuelve pronto para descubrir nuestra selección de productos.";
+        empty.append(heading, paragraph);
+        grid.append(empty);
+        return;
+      }
+      offers.forEach(offer => {
+        if (offer && typeof offer.url === "string" && /^https:\/\/(www\.)?amazon\.es\//i.test(offer.url) || (offer && typeof offer.url === "string" && /^https:\/\/amzn\.to\//i.test(offer.url))) {
+          grid.append(makeCard(offer));
+        }
+      });
+    })
+    .catch(() => {
+      grid.innerHTML = "";
+      const message = document.createElement("p");
+      message.className = "note";
+      message.textContent = "No hemos podido cargar las ofertas ahora mismo. Inténtalo de nuevo más tarde.";
+      grid.append(message);
+    });
+})();
+</script>
 
 </body>
 </html>
