@@ -624,7 +624,17 @@ footer a:hover { color: var(--yellow); }
         return;
       }
       offers.forEach(offer => {
-        if (offer && typeof offer.url === "string" && /^https:\/\/(www\.)?amazon\.es\//i.test(offer.url) || (offer && typeof offer.url === "string" && /^https:\/\/amzn\.to\//i.test(offer.url))) {
+        if (!offer || typeof offer.url !== "string") return;
+
+        let offerUrl;
+        try {
+          offerUrl = new URL(offer.url);
+        } catch {
+          return;
+        }
+
+        const allowedHosts = ["amazon.es", "www.amazon.es", "amzn.to", "link.amazon"];
+        if (offerUrl.protocol === "https:" && allowedHosts.includes(offerUrl.hostname.toLowerCase())) {
           grid.append(makeCard(offer));
         }
       });
