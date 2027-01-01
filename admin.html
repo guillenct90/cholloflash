@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#061326">
+  <title>Administración | CholloFlash</title>
+  <style>
+    :root{--bg:#061326;--panel:#10233c;--line:#29415f;--yellow:#ffc400;--blue:#08a9f4;--muted:#cbd6e5;--green:#75d69a;--red:#ff8c8c}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif;line-height:1.5}
+    header{padding:20px max(20px,calc((100% - 900px)/2));border-bottom:1px solid var(--line);font-size:23px;font-weight:900}header span{color:var(--yellow)}
+    main{max-width:900px;margin:35px auto;padding:0 20px 50px}.intro{color:var(--muted);margin-bottom:24px}
+    .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;margin:18px 0}
+    h1{font-size:30px;margin:0 0 8px}h2{font-size:20px;margin:0 0 18px;color:var(--yellow)}
+    label{display:block;font-weight:bold;margin:15px 0 6px}input,textarea,select{width:100%;padding:13px;border-radius:9px;border:1px solid #58708e;background:#f7f9fc;color:#10233c;font:inherit}
+    textarea{min-height:105px;resize:vertical}small,.hint{color:var(--muted);font-size:13px}
+    button{border:0;border-radius:10px;padding:13px 20px;font-size:15px;font-weight:bold;cursor:pointer;background:var(--yellow);color:#111;margin-top:18px}
+    button:disabled{opacity:.55;cursor:wait}.secondary{background:#29415f;color:#fff;margin-left:8px}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.status{display:none;margin-top:18px;padding:13px;border-radius:9px;white-space:pre-wrap;overflow-wrap:anywhere}.ok{display:block;background:#153b2a;color:#c9f5d9}.err{display:block;background:#4b2228;color:#ffd7d7}
+    .hidden{display:none!important}.warning{border-left:4px solid var(--yellow);padding:10px 14px;background:#1a2c43;color:var(--muted);font-size:13px;margin-top:18px}
+    a{color:#7dcfff}@media(max-width:600px){.row{grid-template-columns:1fr}.panel{padding:18px}h1{font-size:25px}.secondary{margin-left:0}}
+  </style>
+</head>
+<body>
+<header>⚡ Chollo<span>Flash</span> <small> / Administración</small></header>
+<main>
+  <h1>Panel de publicación</h1>
+  <p class="intro">Añade una oferta revisada y publícala en Telegram y en el catálogo de la web desde un único lugar.</p>
+
+  <section class="panel" id="accessPanel">
+    <h2>Acceso de administrador</h2>
+    <label for="secret">ADMIN_SECRET de Cloudflare</label>
+    <input id="secret" type="password" autocomplete="current-password" placeholder="Introduce tu contraseña de administración">
+    <p class="hint">Se utiliza solo para esta sesión de publicación. No se guarda en el navegador ni en este archivo.</p>
+    <button id="unlock">Continuar</button>
+    <div id="accessStatus" class="status" role="status"></div>
+  </section>
+
+  <section class="panel hidden" id="formPanel">
+    <h2>Nueva publicación</h2>
+    <form id="offerForm">
+      <label for="title">Nombre del producto *</label>
+      <input id="title" maxlength="200" required placeholder="Ej.: Auriculares inalámbricos Bluetooth">
+
+      <label for="description">Descripción breve</label>
+      <textarea id="description" maxlength="500" placeholder="Características útiles y comprobadas del producto. No incluyas precios ni porcentajes no verificados."></textarea>
+
+      <div class="row">
+        <div>
+          <label for="category">Categoría</label>
+          <select id="category">
+            <option>Tecnología</option><option>Hogar</option><option>Electrodomésticos</option><option>Deporte</option><option>Belleza</option><option>Juguetes</option><option>Moda</option><option>Otros</option>
+          </select>
+        </div>
+        <div>
+          <label for="id">Identificador *</label>
+          <input id="id" maxlength="64" required pattern="[A-Za-z0-9_-]{3,64}" placeholder="Ej.: AURICULARES_001">
+          <small>Único para cada producto; evita duplicados.</small>
+        </div>
+      </div>
+
+      <label for="url">Enlace de afiliado de Amazon España *</label>
+      <input id="url" type="url" required placeholder="https://www.amazon.es/... o https://amzn.to/...">
+      <p class="hint">Utiliza un enlace generado desde tu cuenta de Afiliados. Comprueba que corresponde al producto descrito.</p>
+
+      <div class="warning">Antes de publicar, verifica manualmente que el producto, la descripción y el enlace son correctos. Este panel no consulta ni verifica precios, stock ni descuentos de Amazon.</div>
+      <button id="publish" type="submit">⚡ Publicar en Telegram y la web</button>
+      <button class="secondary" id="logout" type="button">Cerrar sesión</button>
+    </form>
+    <div id="result" class="status" role="status" aria-live="polite"></div>
+  </section>
+</main>
+<script>
+(() => {
+  const API = "https://cholloflash-telegram.alberto-guillenserrano.workers.dev/oferta";
+  const secretInput = document.getElementById("secret");
+  const accessPanel = document.getElementById("accessPanel");
+  const formPanel = document.getElementById("formPanel");
+  const accessStatus = document.getElementById("accessStatus");
+  const result = document.getElementById("result");
+  const unlock = document.getElementById("unlock");
+  const publish = document.getElementById("publish");
+  let adminSecret = "";
+
+  function show(el, message, good) {
+    el.textContent = message;
+    el.className = "status " + (good ? "ok" : "err");
+  }
+  function makeId(title) {
+    const base = title.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase()
+      .replace(/[^A-Z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 38) || "PRODUCTO";
+    return base + "_" + Date.now().toString(36).toUpperCase();
+  }
+
+  unlock.addEventListener("click", () => {
+    const value = secretInput.value;
+    if (!value) return show(accessStatus, "Introduce tu ADMIN_SECRET.", false);
+    adminSecret = value;
+    secretInput.value = "";
+    accessPanel.classList.add("hidden");
+    formPanel.classList.remove("hidden");
+    document.getElementById("id").value = "";
+    document.getElementById("title").focus();
+  });
+
+  document.getElementById("title").addEventListener("input", (event) => {
+    const id = document.getElementById("id");
+    if (!id.dataset.edited && !id.value) id.value = makeId(event.target.value);
+  });
+  document.getElementById("id").addEventListener("input", (event) => { event.target.dataset.edited = "1"; });
+
+  document.getElementById("logout").addEventListener("click", () => {
+    adminSecret = "";
+    document.getElementById("offerForm").reset();
+    document.getElementById("id").dataset.edited = "";
+    formPanel.classList.add("hidden");
+    accessPanel.classList.remove("hidden");
+    result.className = "status";
+    show(accessStatus, "Sesión cerrada.", true);
+  });
+
+  document.getElementById("offerForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    result.className = "status";
+    const payload = {
+      id: document.getElementById("id").value.trim(),
+      title: document.getElementById("title").value.trim(),
+      description: document.getElementById("description").value.trim(),
+      category: document.getElementById("category").value,
+      url: document.getElementById("url").value.trim()
+    };
+    let parsed;
+    try { parsed = new URL(payload.url); } catch { return show(result, "El enlace no tiene un formato válido.", false); }
+    if (parsed.protocol !== "https:" || !["amazon.es", "www.amazon.es", "amzn.to"].includes(parsed.hostname)) {
+      return show(result, "Usa un enlace HTTPS de amazon.es, www.amazon.es o amzn.to.", false);
+    }
+    if (!/^[A-Za-z0-9_-]{3,64}$/.test(payload.id)) return show(result, "El identificador debe tener entre 3 y 64 caracteres: letras, números, guion o guion bajo.", false);
+
+    publish.disabled = true;
+    publish.textContent = "Publicando…";
+    try {
+      const response = await fetch(API, {
+        method: "POST",
+        headers: { "Authorization": "Bearer " + adminSecret, "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const message = await response.text();
+      if (!response.ok) {
+        if (response.status === 401) {
+          adminSecret = "";
+          formPanel.classList.add("hidden");
+          accessPanel.classList.remove("hidden");
+          return show(accessStatus, "Contraseña incorrecta o no válida. Vuelve a introducir ADMIN_SECRET.", false);
+        }
+        if (response.status === 409) return show(result, "Este identificador ya existe. Cambia el identificador si se trata de otro producto.\n\n" + message, false);
+        return show(result, "No se pudo publicar (HTTP " + response.status + ").\n" + message, false);
+      }
+      show(result, "¡Publicación realizada! La oferta se ha guardado en el catálogo y se ha enviado a Telegram.\n\n" + message, true);
+      document.getElementById("offerForm").reset();
+      document.getElementById("id").dataset.edited = "";
+    } catch (error) {
+      show(result, "No se pudo conectar con el Worker. Comprueba tu conexión e inténtalo de nuevo.", false);
+    } finally {
+      publish.disabled = false;
+      publish.textContent = "⚡ Publicar en Telegram y la web";
+    }
+  });
+})();
+</script>
+</body>
+</html>
